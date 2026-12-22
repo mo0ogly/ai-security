@@ -1,5 +1,7 @@
 # OWASP AIVSS v1.0 — Suite d’audit LIA Scan (V0.6.0)
 
+> **English Edition available**: see [`EN/README.md`](EN/README.md) for the full native English V0.6.0 suite (workbook, fictive example, Auditor Guide PDF/DOCX, Client Report PDF, Verification Report, and Python CLI tools).
+
 Suite opérationnelle d’audit humain, de cotation et de remédiation fondée sur **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0** (couverture documentaire des 483 blocs / 43 unités).
 
 > **Cadre de gouvernance** : Cette suite documente et challenge une cotation humaine sur un constat agentique déjà établi. Elle ne détecte pas automatiquement de vulnérabilité, ne remplace pas le calculateur FIRST (CVSS v4.0) ni le calculateur externe AIVSS, ne constitue pas un avis juridique et n’implique aucune certification ni approbation officielle de l’OWASP Foundation.
