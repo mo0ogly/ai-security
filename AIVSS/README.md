@@ -2,6 +2,10 @@
 
 > **English Edition available**: see [`EN/README.md`](EN/README.md) for the full native English **V0.7.0** suite aligned with `owasp_aisvs_1_0_1_workbook_v1.xlsx`.
 
+[![Aperçu vidéo OWASP AIVSS v1.0 — 35s Full-HD](../media/preview_aivss_v1_0.gif)](../media/LIA-Scan_OWASP-AIVSS-v1.0_SwarmStyle-35s_16x9.mp4)
+
+> **Vidéo de présentation (35 s, 1920×1080, 30 fps)** : [Ouvrir / télécharger le MP4 Full-HD](../media/LIA-Scan_OWASP-AIVSS-v1.0_SwarmStyle-35s_16x9.mp4) · [Vidéo plateforme LIA Scan](../media/LIA-Scan_Promo-35s_16x9_Loop.mp4)
+
 Suite opérationnelle d’audit humain, de cotation et de remédiation fondée sur **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0** et alignée sur l’architecture de gouvernance de preuves, de fraîcheur (`AI-BOM`) et de crosswalk typé du classeur **OWASP AISVS** de ce dépôt.
 
 > **Cadre de gouvernance** : Cette suite documente et challenge une cotation humaine sur un constat agentique déjà établi. Elle ne détecte pas automatiquement de vulnérabilité, ne remplace pas le calculateur FIRST (CVSS v4.0) ni le calculateur externe AIVSS, ne constitue pas un avis juridique et n’implique aucune certification ni approbation officielle de l’OWASP Foundation.

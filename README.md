@@ -2,6 +2,13 @@
 
 Open, practitioner-oriented resources for securing, governing, auditing, and continuously assuring AI and agentic systems.
 
+## Video Previews (1080p Full-HD Seamless Loops)
+
+| OWASP AIVSS v1.0 — Continuous Agentic AI Audit Suite | LIA Scan — From Vulnerability to Remediation |
+| --- | --- |
+| [![OWASP AIVSS v1.0 Video Preview](media/preview_aivss_v1_0.gif)](media/LIA-Scan_OWASP-AIVSS-v1.0_SwarmStyle-35s_16x9.mp4) | [![LIA Scan Platform Video Preview](media/preview_liascan_platform.gif)](media/LIA-Scan_Promo-35s_16x9_Loop.mp4) |
+| [Watch / Download Full-HD 1080p MP4 (35s)](media/LIA-Scan_OWASP-AIVSS-v1.0_SwarmStyle-35s_16x9.mp4) | [Watch / Download Full-HD 1080p MP4 (35s)](media/LIA-Scan_Promo-35s_16x9_Loop.mp4) |
+
 This repository is not dedicated to a single standard. It is an evolving collection of **security frameworks, audit methodologies, control models, cross-framework mappings, and continuous-monitoring approaches** intended for security practitioners, auditors, governance teams, researchers, and AI system owners.
 
 The repository focuses on turning high-level requirements into operational and auditable resources:
