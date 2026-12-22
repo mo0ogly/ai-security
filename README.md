@@ -96,6 +96,19 @@ They are never reduced to a flat “mapped / not mapped” relationship.
 
 The document also includes **Annex A — Evidence Freshness**.
 
+### OWASP AIVSS v1.0 — Agentic AI Vulnerability Scoring & Audit Suite (V0.7.0, FR & EN)
+
+Folders: [`AIVSS/`](AIVSS/README.md) (French) · [`AIVSS/EN/`](AIVSS/EN/README.md) (English)
+
+An operational human-audit, scoring, and remediation suite built on **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0**, harmonized with the AISVS governed evidence architecture:
+
+* 106 normalized audit questions across 13 domains and 10 roles (`Essential` 40 Blocking track / `Full` 106 track)
+* Dynamic CVSS v4.0 + 5 Agentic Metrics (`LC`, `CP`, `AP`, `RH`, `ES`) + §6.6 Effect Class + Table 11 Ordinal `U` + Table 12 AIVSS Severity (4 separate scales, never summed)
+* 3-tier governed evidence chain (`Repositories` → `Evidence` with `Observed`/`Attested`, freshness status & **Annex A 0–100% progressive Freshness Score** → `Evidence Links` separating design and operating effectiveness)
+* 5-axis **AI-BOM** envelope (`Model`, `Data/Memory`, `Prompts/Policies`, `Tools/Extensions`, `Permissions/IAM`) tied to `Revision Log (Q-104)`
+* **Typed non-flat Crosswalk** (75 relationships across **9 frameworks**: all 6 AISVS frameworks `ISO/IEC 27001:2022`, `NIST CSF 2.0`, `NIS2`, `EU AI Act`, `HIPAA`, `ANSSI` plus `ISO/IEC 42001`, `NIST AI RMF`, and `DORA`) — explicitly scoped to the intersecting AI / agentic vulnerability slice, never claiming full framework compliance
+* Illustrated Auditor Guide (PDF + DOCX), worked fictive dossier, automated §9.1 JSON exporter, and multi-page Executive PDF report generator
+
 ## Evidence Freshness
 
 ### Continuous Controls Monitoring for AI Controls
@@ -239,11 +252,14 @@ Methods for evaluating progression from informal or undocumented practices to me
 Current resources reference or build upon:
 
 * OWASP Artificial Intelligence Security Verification Standard 1.0.1-dev
+* OWASP Agentic AI Vulnerability Scoring System (AIVSS) v1.0
 * NIST SP 800-137 — Information Security Continuous Monitoring
 * NIST Cybersecurity Framework 2.0
+* NIST AI Risk Management Framework (AI RMF)
 * EU AI Act, including Article 72
+* DORA — Digital Operational Resilience Act (EU Reg. 2022/2554)
 * SOC 2 design effectiveness and operating effectiveness concepts
-* ISO/IEC 27001:2022
+* ISO/IEC 27001:2022 & ISO/IEC 42001
 * NIS2
 * HIPAA
 * ANSSI guidance and security frameworks
