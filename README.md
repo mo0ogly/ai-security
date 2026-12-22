@@ -264,6 +264,11 @@ Current resources reference or build upon:
 * HIPAA
 * ANSSI guidance and security frameworks
 
+Planned / upcoming frameworks and methodologies as the repository evolves:
+
+* **EBIOS Risk Manager (EBIOS RM — ANSSI)** — strategic and operational risk analysis for AI and agentic systems
+* **CSIT** — cybersecurity governance, assurance, and technical security frameworks
+
 Additional standards and frameworks may be incorporated as the repository evolves.
 
 ## Intended audience

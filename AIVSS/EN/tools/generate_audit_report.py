@@ -206,7 +206,18 @@ def build_report_pdf(xlsx_path, out_pdf):
     <div class="pb"></div>
     <h1>5. Admitted Evidence Register ({prog['admitted_evidences']} / {prog['total_evidences']})</h1>
     <table><thead><tr><th style="width:8%">ID</th><th style="width:17%">Issuer</th><th style="width:10%">Collected</th><th style="width:32%">What It Proves</th><th style="width:23%">What It Does Not Prove</th><th style="width:10%">Status</th></tr></thead><tbody>{ev_html}</tbody></table>
-    <div class="callout"><b>Governance Disclaimer:</b> This report summarizes a documented human evaluation in the LIA Scan V0.7.0 workbook based on evidence admitted as of {esc(m.get('date_ref'))}. It is neither an automated vulnerability scan, nor legal advice, nor official OWASP certification.</div>
+
+    <h1>6. AISVS Harmonization — 5-Axis AI-BOM, Vaults &amp; Typed Crosswalk (9 Frameworks)</h1>
+    <table><thead><tr><th style="width:24%">AI-BOM Axis</th><th style="width:76%">Frozen Version / State (Annex A Evidence Freshness)</th></tr></thead><tbody>
+      <tr><td><b>Model</b></td><td>{esc(data.get('ai_bom', {}).get('model'))}</td></tr>
+      <tr class="alt"><td><b>Retrieval &amp; Memory</b></td><td>{esc(data.get('ai_bom', {}).get('data_memory'))}</td></tr>
+      <tr><td><b>Prompts &amp; Policies</b></td><td>{esc(data.get('ai_bom', {}).get('prompts_policies'))}</td></tr>
+      <tr class="alt"><td><b>Tools &amp; Extensions</b></td><td>{esc(data.get('ai_bom', {}).get('tools_extensions'))}</td></tr>
+      <tr><td><b>Permissions &amp; IAM</b></td><td>{esc(data.get('ai_bom', {}).get('permissions_iam'))}</td></tr>
+    </tbody></table>
+    <table><thead><tr><th style="width:28%">Framework (AI Slice)</th><th style="width:18%">Total Links</th><th style="width:18%">Direct Obligation</th><th style="width:18%">Impl. Evidence</th><th style="width:18%">Supporting / Partial</th></tr></thead><tbody>{"".join(f"<tr{' class=\"alt\"' if i%2 else ''}><td><b>{esc(fw)}</b></td><td>{st.get('total', 0)}</td><td>{st.get('direct_obligation', 0)}</td><td>{st.get('implementation_evidence', 0)}</td><td>{st.get('supporting_or_partial', 0)}</td></tr>" for i, (fw, st) in enumerate(data.get('compliance_crosswalk_summary', {}).items()))}</tbody></table>
+
+    <div class="callout"><b>Governance Disclaimer:</b> This report summarizes a documented human evaluation in the LIA Scan V0.7.0 workbook based on evidence admitted as of {esc(m.get('date_ref'))}. Crosswalk scope is restricted to the AI / agentic vulnerability slice intersecting the 9 listed frameworks. Not an automated scan, legal advice, or official OWASP certification.</div>
     </body></html>"""
 
     tmp_html, raw_pdf = out_pdf + ".tmp.html", out_pdf + ".raw.pdf"
@@ -214,7 +225,7 @@ def build_report_pdf(xlsx_path, out_pdf):
         f.write(doc_html)
     chrome = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     if not os.path.exists(chrome): chrome = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-    res = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={raw_pdf}", pathlib.Path(tmp_html).as_uri()], capture_output=True, text=True, timeout=60)
+    res = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={os.path.abspath(raw_pdf)}", pathlib.Path(tmp_html).resolve().as_uri()], capture_output=True, text=True, timeout=60)
     assert os.path.exists(raw_pdf) and os.path.getsize(raw_pdf) > 5000, f"PDF failed: {res.stderr}"
 
     pdf_doc = fitz.open(raw_pdf)

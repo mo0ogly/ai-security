@@ -293,10 +293,26 @@ def build_report_pdf(xlsx_path, out_pdf):
       <tbody>{"".join(ev_rows_html)}</tbody>
     </table>
 
+    <h1>6. Harmonisation AISVS — AI-BOM (5 axes), Dépôts &amp; Crosswalk typé (9 référentiels)</h1>
+    <table>
+      <thead><tr><th style="width:24%">Axe AI-BOM</th><th style="width:76%">État / Version figée au dossier (Annexe A Evidence Freshness)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Modèle</b></td><td>{esc(data.get('ai_bom', {}).get('model'))}</td></tr>
+        <tr class="alt"><td><b>Données &amp; Mémoire</b></td><td>{esc(data.get('ai_bom', {}).get('data_memory'))}</td></tr>
+        <tr><td><b>Prompts &amp; Politiques</b></td><td>{esc(data.get('ai_bom', {}).get('prompts_policies'))}</td></tr>
+        <tr class="alt"><td><b>Outils &amp; Extensions</b></td><td>{esc(data.get('ai_bom', {}).get('tools_extensions'))}</td></tr>
+        <tr><td><b>Droits &amp; Identités</b></td><td>{esc(data.get('ai_bom', {}).get('permissions_iam'))}</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th style="width:28%">Référentiel (tranche IA)</th><th style="width:18%">Total liens</th><th style="width:18%">Obligation directe</th><th style="width:18%">Preuve d’implém.</th><th style="width:18%">Soutien / Partiel</th></tr></thead>
+      <tbody>{"".join(f"<tr{' class=\"alt\"' if i%2 else ''}><td><b>{esc(fw)}</b></td><td>{st.get('total', 0)}</td><td>{st.get('direct_obligation', 0)}</td><td>{st.get('implementation_evidence', 0)}</td><td>{st.get('supporting_or_partial', 0)}</td></tr>" for i, (fw, st) in enumerate(data.get('compliance_crosswalk_summary', {}).items()))}</tbody>
+    </table>
+
     <div class="callout">
       <b>Mention de gouvernance :</b> Ce rapport restitue une cotation humaine documentée dans le cahier LIA Scan V0.7.0
-      sur la base des pièces admises au {esc(m.get('date_ref'))}. Il ne constitue ni un scan automatisé de vulnérabilités,
-      ni un avis juridique, ni une certification officielle OWASP.
+      sur la base des pièces admises au {esc(m.get('date_ref'))}. Le crosswalk porte uniquement sur la tranche IA / vulnérabilités
+      agentiques recoupant les 9 référentiels listés. Il ne constitue ni un scan automatisé, ni un avis juridique, ni une certification OWASP.
     </div>
     </body></html>"""
 
@@ -311,7 +327,7 @@ def build_report_pdf(xlsx_path, out_pdf):
 
     res = subprocess.run(
         [chrome_exe, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
-         f"--print-to-pdf={raw_pdf}", pathlib.Path(tmp_html).as_uri()],
+         f"--print-to-pdf={os.path.abspath(raw_pdf)}", pathlib.Path(tmp_html).resolve().as_uri()],
         capture_output=True, text=True, timeout=60
     )
     assert os.path.exists(raw_pdf) and os.path.getsize(raw_pdf) > 5000, f"PDF render failed: {res.stderr}"
