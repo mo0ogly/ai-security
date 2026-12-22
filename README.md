@@ -116,6 +116,32 @@ An operational human-audit, scoring, and remediation suite built on **OWASP AIVS
 * **Typed non-flat Crosswalk** (75 relationships across **9 frameworks**: all 6 AISVS frameworks `ISO/IEC 27001:2022`, `NIST CSF 2.0`, `NIS2`, `EU AI Act`, `HIPAA`, `ANSSI` plus `ISO/IEC 42001`, `NIST AI RMF`, and `DORA`) — explicitly scoped to the intersecting AI / agentic vulnerability slice, never claiming full framework compliance
 * Illustrated Auditor Guide (PDF + DOCX), worked fictive dossier, automated §9.1 JSON exporter, and multi-page Executive PDF report generator
 
+### CSIRT Maturity Assessment (125 PSSIE Questions — FR & EN)
+
+Folders: [`csirt/fr/`](csirt/fr/original/Guide_Auditeur_CSIRT_Maturite.pdf) (French) · [`csirt/eng/`](csirt/eng/CSIRT_Maturity_Auditor_Guide_EN.pdf) (English)
+
+A structured CSIRT / incident-response maturity audit framework covering 6 domains (`D1`–`D6`):
+
+* 125-question maturity questionnaire in Excel: [`csirt/fr/questionnaire/Questionnaire_Maturite_CSIRT_125_PSSIE.xlsx`](csirt/fr/questionnaire/Questionnaire_Maturite_CSIRT_125_PSSIE.xlsx) (FR) & [`csirt/eng/questionnaire/CSIRT_Maturity_Questionnaire_125_PSSIE_EN.xlsx`](csirt/eng/questionnaire/CSIRT_Maturity_Questionnaire_125_PSSIE_EN.xlsx) (EN)
+* Dedicated Auditor Guides: [`Guide_Auditeur_CSIRT_Maturite.pdf`](csirt/fr/original/Guide_Auditeur_CSIRT_Maturite.pdf) (FR) & [`CSIRT_Maturity_Auditor_Guide_EN.pdf`](csirt/eng/CSIRT_Maturity_Auditor_Guide_EN.pdf) (EN)
+* Normative justification documents for all 6 domains (`D1` through `D6`: Governance, Organisation & HR, Incident Response Process, Technical Capabilities, Continual Improvement, Collaboration & Sharing) in both FR and EN
+
+### EBIOS Risk Manager — Cas GENARIS (Ateliers 1 à 5)
+
+Folder: [`ebios/`](ebios/README.md)
+
+Complete pedagogical materials for the 5 workshops of the **ANSSI EBIOS Risk Manager (EBIOS RM)** methodology on the fictive **GENARIS** case study:
+
+* Workshop 1–5 student briefs (`GENARIS_Support_Stagiaire_Atelier1..5.pdf`), worked corrections (`GENARIS_Correction_Atelier1..5.pdf`), and step summaries (`Synthese_Etapes_Atelier_1..5.pdf`)
+* Reference ANSSI training slide deck ([`ebios/Support_de_Formation.pptx`](ebios/Support_de_Formation.pptx), third-party ANSSI material retained unchanged under its own terms)
+* Note: GENARIS PDFs are shared under CC BY-NC-SA 4.0 (see [`ebios/LICENCE.txt`](ebios/LICENCE.txt))
+
+### Agentic AI Engineering Teaching Resources (Sorbonne)
+
+* [`Ingenierie_agentique_Master_Sorbonne_Fabrice_Pizzi.pdf`](Ingenierie_agentique_Master_Sorbonne_Fabrice_Pizzi.pdf)
+* [`Ingenierie_des_agents_IA_guide.pdf`](Ingenierie_des_agents_IA_guide.pdf)
+* [`TP_note_ingenierie_agentique.pdf`](TP_note_ingenierie_agentique.pdf)
+
 ## Evidence Freshness
 
 ### Continuous Controls Monitoring for AI Controls
@@ -269,12 +295,7 @@ Current resources reference or build upon:
 * ISO/IEC 27001:2022 & ISO/IEC 42001
 * NIS2
 * HIPAA
-* ANSSI guidance and security frameworks
-
-Planned / upcoming frameworks and methodologies as the repository evolves:
-
-* **EBIOS Risk Manager (EBIOS RM — ANSSI)** — strategic and operational risk analysis for AI and agentic systems
-* **CSIT** — cybersecurity governance, assurance, and technical security frameworks
+* ANSSI guidance, EBIOS Risk Manager (EBIOS RM), and CSIRT maturity frameworks
 
 Additional standards and frameworks may be incorporated as the repository evolves.
 
