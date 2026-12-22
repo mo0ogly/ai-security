@@ -1,6 +1,6 @@
 # OWASP AIVSS v1.0 — LIA Scan Audit Suite (V0.7.0 — English Edition, AISVS-Harmonized)
 
-Native English edition of the operational human-audit, scoring, and remediation suite built on **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0**, harmonized with the governed evidence chain, **AI-BOM / Evidence Freshness** model, centralized `Lists`, and **typed non-flat Crosswalk** architecture of [`owasp_aisvs_1_0_1_workbook_v1.xlsx`](../../owasp_aisvs_1_0_1_workbook_v1.xlsx).
+Native English edition of the operational human-audit, scoring, and remediation suite built on **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0**, harmonized with the governed evidence chain, **AI-BOM / Evidence Freshness** model, centralized `Lists`, and **typed non-flat Crosswalk** architecture of [`AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx`](../../AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx).
 
 > **Governance Notice**: This suite documents and challenges a human evaluation of an established agentic AI finding. It does not perform automated vulnerability scanning, does not replace the FIRST CVSS v4.0 calculator or external AIVSS calculators, is not legal advice, and claims no official OWASP certification or endorsement.
 

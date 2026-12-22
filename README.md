@@ -54,9 +54,10 @@ The resources published here follow several principles:
 
 ### OWASP AISVS 1.0.1-dev — Complete Framework, Audit Edition
 
-File:
+Folder: [`AISVS/`](AISVS/README.md)
 
-`owasp-aisvs-1-0-1_complete_framework_en_v2.pdf`
+* [`AISVS/owasp-aisvs-1-0-1_complete_framework_en_v2.pdf`](AISVS/owasp-aisvs-1-0-1_complete_framework_en_v2.pdf)
+* [`AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx`](AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx)
 
 A complete audit-oriented rendering of the OWASP Artificial Intelligence Security Verification Standard 1.0.1-dev.
 

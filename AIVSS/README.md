@@ -1,6 +1,6 @@
 # OWASP AIVSS v1.0 — Suite d’audit LIA Scan (V0.7.0 — Harmonisée AISVS)
 
-> **English Edition available**: see [`EN/README.md`](EN/README.md) for the full native English **V0.7.0** suite aligned with `owasp_aisvs_1_0_1_workbook_v1.xlsx`.
+> **English Edition available**: see [`EN/README.md`](EN/README.md) for the full native English **V0.7.0** suite aligned with [`AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx`](../AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx).
 
 Suite opérationnelle d’audit humain, de cotation et de remédiation fondée sur **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0** et alignée sur l’architecture de gouvernance de preuves, de fraîcheur (`AI-BOM`) et de crosswalk typé du classeur **OWASP AISVS** de ce dépôt.
 
@@ -8,7 +8,7 @@ Suite opérationnelle d’audit humain, de cotation et de remédiation fondée s
 
 ---
 
-## Nouveautés V0.7.0 (Harmonisation avec `owasp_aisvs_1_0_1_workbook_v1.xlsx`)
+## Nouveautés V0.7.0 (Harmonisation avec [`AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx`](../AISVS/owasp_aisvs_1_0_1_workbook_v1.xlsx))
 
 1. **Chaîne de preuves gouvernée en 3 étages** :
    - **`Dépôts de preuves`** (`RegDepots`, `RefsDepots`) : gouvernance des coffres (type, rétention, contrôle d’accès, dernière revue).
