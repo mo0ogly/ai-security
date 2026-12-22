@@ -1,67 +1,46 @@
-# OWASP AIVSS v1.0 — LIA Scan Audit Suite (V0.6.0 — English Edition)
+# OWASP AIVSS v1.0 — LIA Scan Audit Suite (V0.7.0 — English Edition, AISVS-Harmonized)
 
-Native English edition of the operational human-audit, scoring, and remediation suite built on **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0** (includes the full 610-row English OWASP reference corpus).
+Native English edition of the operational human-audit, scoring, and remediation suite built on **OWASP AIVSS — Agentic AI Vulnerability Scoring System v1.0**, harmonized with the governed evidence chain, **AI-BOM / Evidence Freshness** model, centralized `Lists`, and **typed non-flat Crosswalk** architecture of [`owasp_aisvs_1_0_1_workbook_v1.xlsx`](../../owasp_aisvs_1_0_1_workbook_v1.xlsx).
 
 > **Governance Notice**: This suite documents and challenges a human evaluation of an established agentic AI finding. It does not perform automated vulnerability scanning, does not replace the FIRST CVSS v4.0 calculator or external AIVSS calculators, is not legal advice, and claims no official OWASP certification or endorsement.
 
 ---
 
-## Contents of `AIVSS/EN/`
+## What’s New in V0.7.0 (AISVS Harmonization)
 
-### 1. Excel Workbooks (21 native English sheets · 15 tables · 3,402 formulas · 712 links · 0 errors)
-
-| File | Purpose |
-| --- | --- |
-| `LIA-Scan_AIVSS-v1.0_Audit-Workbook_V0.6.0_EN.xlsx` | **Blank English Audit Workbook** ready for live engagements (zero Excel repair warnings). |
-| `LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.6.0_EN.xlsx` | **Complete Worked Fictive Dossier**: `ASI06`, `CVSS 6.8` (boundary `7.0`), `AIVSS:1.0/LC:I/CP:C/AP:N/RH:X/ES:M` → firm `A2` despite `RH:X`, `U [8–9]`, `AIVSS 8.9`, 40/40 Blocking questions completed (`100%` Essential Track), 12 admitted pieces of evidence, 3 actions, and Q-104 Revision Log. |
-
-### 2. Auditor Guide & Reports
-
-| File | Purpose |
-| --- | --- |
-| `LIA-Scan_AIVSS-v1.0_Auditor-Guide_V0.6.0_EN.pdf` | **Auditor Guide** (13 pages A4): visual end-to-end decision tree & ecosystem diagrams, 7 golden rules, field guide for the 5 agentic metrics (`LC/CP/AP/RH/ES`), Tables 11 & 12, evidence admissibility, 10 role-based interview guides (106 questions), and 3 worked mini-cases. |
-| `LIA-Scan_AIVSS-v1.0_Auditor-Guide_V0.6.0_EN.docx` | Editable Word version of the Auditor Guide. |
-| `LIA-Scan_AIVSS-v1.0_Client-Report-FICTIVE_V0.6.0_EN.pdf` | Sample **5-page Executive Committee Report** auto-generated from the worked fictive dossier (KPI cards, domain coverage chart, tracked reserves, remediation plan, Q-104 Revision Log, and admitted evidence register). |
-| `LIA-Scan_AIVSS-v1.0_Verification-Report_V0.6.0_EN.pdf` | **QA Verification Report** with structural audit counts, 1,280-vector §6.6 + Table 11 proof, and SHA-256 checksums. |
-
-### 3. Companion Python CLI Tools & Normative §9.1 JSON Export
-
-| File | Purpose |
-| --- | --- |
-| `tools/export_aivss_json.py` | Extracts any filled English workbook into a **normative §9.1 JSON payload** ready for LIA Scan, Jira, DefectDojo, or GRC ingestion. |
-| `tools/generate_audit_report.py` | Generates a multi-page **Executive Committee PDF Report** with domain coverage charts in one command. |
-| `LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.6.0_EN_export.json` | Sample normative §9.1 JSON export generated from the worked fictive dossier. |
+1. **3-Tier Governed Evidence Chain**:
+   - **`Repositories`** (`RegRepositories`, `RefsRepositories`): governed evidence vaults (type, retention, access control, last review).
+   - **`Evidence`** enriched (`RegEvidence`): 10 AISVS `Evidence Type` categories, `Repository ID`, **`Observed` vs `Attested`** nature, and automatic **`Freshness Status`** (`Fresh` / `Aging (≤30d)` / `Expired`).
+   - **`Evidence Links`** (`RegEvidenceLinks`): SOC 2 / AISVS **`Coverage Type`** (`Design`, `Implementation`, `Operating effectiveness`, `Supporting`) + **`Validation Status`** supporting the 2-artefact rule (design + operating evidence).
+2. **5-Axis `AI-BOM` Envelope** in `Mission` (`R34:R38`): `Model`, `Retrieval & Memory`, `Prompts & Policies`, `Tools & Extensions`, `Permissions & IAM` linked to `Revision Log (Q-104)`.
+3. **Typed `Crosswalk` (Never Flat) + Dynamic `Compliance` Dashboard**: 49 typed relationships (`direct_obligation`, `implementation_evidence`, `supporting_measure`, `partial`) with confidence scores and covered/uncovered elements across **6 frameworks** (`EU_AI_ACT`, `ISO_42001`, `ISO_27001_2022`, `NIST_AI_RMF`, `NIS2_DIRECTIVE`, `ANSSI`).
+4. **Centralized `Lists` Tab**: single source of truth for dropdown validations (zero inline lists > 255 characters; zero Excel repair warnings).
 
 ---
 
-## Workbook Architecture (21 Sheets in 3 Color Zones)
+## Contents of `AIVSS/EN/` (V0.7.0 EN)
 
-- **Green Zone — Active Audit & Scoring (15 sheets)**: `Home`, `Executive Summary` (1-page A4), `Dashboard` (dynamic Audit Mode + Domain/Role matrices), `Mission`, `Finding Report`, `Agentic Metrics`, `Evidence`, `Interview Prep`, `Quick Entry`, `Audit Log`, `Responses`, `Timelines`, `Actions`, `Revision Log` (`Q-104`), `Controls` (21 traffic-light coherence checks including non-prescriptive §6.6, Table 11, Table 12, and ±0.2 CVSS boundary checks).
-- **Blue Zone — Guide, GRC & Reference (5 sheets)**: `Questions` (106 normalized questions across 13 domains & 10 roles), `Compliance Mapping` (EU AI Act, ISO/IEC 42001, NIST AI RMF 1.0), `AIVSS Codes` (21 normative definitions), `Lookup Tables` (Tables 11 & 12), `Linked Paths`.
-- **Gray Zone — Source Traceability (1 sheet)**: `OWASP Source Text` (610-row English OWASP AIVSS v1.0 reference corpus).
-
-### Dynamic Audit Modes (`Mission!D33`)
-
-- **Essential Track (40 questions)**: the 40 `Blocking` questions required to scope, qualify, score, and remediate a finding.
-- **Level 2 Track (53 questions)**: adds SSVC / CISA BOD 26-04 scoping (legal obligation vs non-CVE analogy) and EPSS / KEV tracking.
-- **Full Track (106 questions)**: adds second-line `Quality Review` and portfolio `Governance & Tooling` controls.
+| File | Purpose |
+| --- | --- |
+| `LIA-Scan_AIVSS-v1.0_Audit-Workbook_V0.7.0_EN.xlsx` | **Blank English Audit Workbook** (26 native EN sheets, 19 tables, 3,974 formulas, 716 internal links, traffic lights). |
+| `LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.7.0_EN.xlsx` | **Complete Worked Fictive Dossier** (`ASI06`, `CVSS 6.8`, firm `A2` despite `RH:X`, `U [8–9]`, `AIVSS 8.9`, 40/40 Blocking = 100% Essential Track, 5-axis AI-BOM, 4 repositories, 12 typed/observed evidences, 16 Design/Operating links, 3 actions, `Q-104` Revision Log). |
+| `LIA-Scan_AIVSS-v1.0_Auditor-Guide_V0.7.0_EN.pdf` & `.docx` | **Illustrated Auditor Guide** (visual decision trees, 5 agentic metrics, Tables 11 & 12, 10 role interview guides covering all 106 questions, 3 worked cases). |
+| `LIA-Scan_AIVSS-v1.0_Client-Report-FICTIVE_V0.7.0_EN.pdf` | Sample **5-page Executive Committee PDF Report** auto-generated from the fictive dossier. |
+| `LIA-Scan_AIVSS-v1.0_Verification-Report_V0.7.0_EN.pdf` | **QA Verification Report** with structural audit counts and SHA-256 checksums. |
+| `tools/export_aivss_json.py` & `tools/generate_audit_report.py` | Python CLI tools for **§9.1 JSON + AI-BOM + Repositories + Crosswalk** export and **Client PDF Report** generation. |
+| `LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.7.0_EN_export.json` | Sample normative JSON export generated from the worked fictive dossier. |
 
 ---
 
-## Running the Companion Python Tools
-
-Prerequisites: Python 3.10+, `openpyxl`, `matplotlib`, `pymupdf` (plus Chrome or Edge installed for PDF rendering).
+## Running the Python CLI Tools
 
 ```bash
-# 1. Export a filled workbook to normative §9.1 JSON
-python tools/export_aivss_json.py LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.6.0_EN.xlsx
-
-# 2. Generate the multi-page Executive Committee PDF Report
-python tools/generate_audit_report.py LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.6.0_EN.xlsx
+python tools/export_aivss_json.py LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.7.0_EN.xlsx
+python tools/generate_audit_report.py LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.7.0_EN.xlsx
 ```
 
 ---
 
 ## French Edition
 
-The French edition (`V0.6.0`) is available in the parent folder [`../README.md`](../README.md).
+The French edition (`V0.7.0`) is available in [`../README.md`](../README.md).

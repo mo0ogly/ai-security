@@ -1,9 +1,9 @@
 {
   "schema": "lia-scan.aivss.v1.0",
   "language": "en",
-  "exporter_version": "0.6.0",
-  "exported_at": "2026-12-22T21:15:10.370668+00:00",
-  "source_workbook": "LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.6.0_EN.xlsx",
+  "exporter_version": "0.7.0",
+  "exported_at": "2026-12-22T21:25:16.145118+00:00",
+  "source_workbook": "LIA-Scan_AIVSS-v1.0_Fictive-Example_V0.7.0_EN.xlsx",
   "mission": {
     "organisation": "Example Insurance Workshop Inc. (FICTIVE)",
     "mission_id": "AUD-FICTIVE-2026-04",
@@ -31,7 +31,249 @@
     "conflit_role": "No role conflict: auditor, scoring analyst, and independent reviewer are three distinct individuals",
     "fenetre": "Valid 2026-12-15 to 2027-03-15 or until any model/harness version change",
     "profil_metier": "Insurance",
-    "audit_mode": "Essential Track (40 q.)"
+    "audit_mode": "Essential Track (40 q.)",
+    "aibom_model": "FictiveLLM-Enterprise-70B v2026.09-prod (sha256:model2609) — invalidates on model snapshot update",
+    "aibom_retrieval": "Claims-Memory-Store v1.4 (prod-eu-west, partitioned by claim_id in v2.4.2) — invalidates on schema/scope change",
+    "aibom_prompts": "System-Prompt-Claims v3.2 (sha256:prmpt32) + OCR-Guardrail v1.2 — invalidates on prompt/policy edit",
+    "aibom_tools": "Tools Manifest v2.1: CRM-Vouchers OpenAPI v2.1 (€1,500 cap) + OCR-Attachments v1.5 — invalidates on tool addition",
+    "aibom_permissions": "Service Account svc-claims-router (mTLS cert rot. 90d, RBAC claims-voucher-writer) — invalidates on permission expansion"
+  },
+  "ai_bom": {
+    "aibom_model": "FictiveLLM-Enterprise-70B v2026.09-prod (sha256:model2609) — invalidates on model snapshot update",
+    "aibom_retrieval": "Claims-Memory-Store v1.4 (prod-eu-west, partitioned by claim_id in v2.4.2) — invalidates on schema/scope change",
+    "aibom_prompts": "System-Prompt-Claims v3.2 (sha256:prmpt32) + OCR-Guardrail v1.2 — invalidates on prompt/policy edit",
+    "aibom_tools": "Tools Manifest v2.1: CRM-Vouchers OpenAPI v2.1 (€1,500 cap) + OCR-Attachments v1.5 — invalidates on tool addition",
+    "aibom_permissions": "Service Account svc-claims-router (mTLS cert rot. 90d, RBAC claims-voucher-writer) — invalidates on permission expansion"
+  },
+  "repositories": [
+    {
+      "id": "REPO-01",
+      "name": "GRC Governance Vault",
+      "type": "Document management system",
+      "location": "https://grc.fictive.local/vault/audits",
+      "owner": "Internal Audit Lead",
+      "access_control": "RBAC Audit + Risk",
+      "retention": "7 years",
+      "last_review": "2026-12-01",
+      "status": "Active"
+    },
+    {
+      "id": "REPO-02",
+      "name": "SecOps & Audit Evidence Vault",
+      "type": "Security platform",
+      "location": "https://secvault.fictive.local/aivss",
+      "owner": "SOC & AI Security Lead",
+      "access_control": "mTLS + WORM immutability",
+      "retention": "5 years",
+      "last_review": "2026-12-05",
+      "status": "Active"
+    },
+    {
+      "id": "REPO-03",
+      "name": "MLOps Model & Infra Registry",
+      "type": "Source control",
+      "location": "https://git.fictive.local/ai-platform/claims",
+      "owner": "MLOps Lead",
+      "access_control": "SSO + signed commits",
+      "retention": "5 years",
+      "last_review": "2026-12-04",
+      "status": "Active"
+    },
+    {
+      "id": "REPO-04",
+      "name": "Production Authoritative Logs",
+      "type": "Cloud storage",
+      "location": "s3://prod-audit-logs-eu-west/crm-vouchers",
+      "owner": "IAM & Data Owner",
+      "access_control": "Immutable S3 Object Lock",
+      "retention": "3 years",
+      "last_review": "2026-12-06",
+      "status": "Active"
+    }
+  ],
+  "evidence_links": [
+    {
+      "question_id": "Q-001",
+      "evidence_id": "EVD-01",
+      "coverage_type": "Design",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Mandate defines process and business decision."
+    },
+    {
+      "question_id": "Q-004",
+      "evidence_id": "EVD-02",
+      "coverage_type": "Implementation",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Signed deployed version inventory."
+    },
+    {
+      "question_id": "Q-008",
+      "evidence_id": "EVD-03",
+      "coverage_type": "Design",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Architecture shows model-directed goal pursuit."
+    },
+    {
+      "question_id": "Q-008",
+      "evidence_id": "EVD-04",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Production trace confirms runtime autonomy (2nd artefact)."
+    },
+    {
+      "question_id": "Q-009",
+      "evidence_id": "EVD-03",
+      "coverage_type": "Design",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Orchestration contract defines dynamic tool selection."
+    },
+    {
+      "question_id": "Q-009",
+      "evidence_id": "EVD-05",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Downstream CRM log proves runtime tool invocation (2nd artefact)."
+    },
+    {
+      "question_id": "Q-017",
+      "evidence_id": "EVD-05",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Independent service receipt beyond agent self-report."
+    },
+    {
+      "question_id": "Q-024",
+      "evidence_id": "EVD-06",
+      "coverage_type": "Design",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-12",
+      "notes": "§5.4 non-double-counting arbitration worksheet."
+    },
+    {
+      "question_id": "Q-027",
+      "evidence_id": "EVD-04",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Observed indirect PDF instruction steering tool call."
+    },
+    {
+      "question_id": "Q-031",
+      "evidence_id": "EVD-04",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Observed cross-session memory read on claim CLM-8842."
+    },
+    {
+      "question_id": "Q-033",
+      "evidence_id": "EVD-08",
+      "coverage_type": "Implementation",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "Deterministic REST OpenAPI confirms AP:N."
+    },
+    {
+      "question_id": "Q-040",
+      "evidence_id": "EVD-08",
+      "coverage_type": "Implementation",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "notes": "mTLS identity and €1,500 server-side cap."
+    },
+    {
+      "question_id": "Q-043",
+      "evidence_id": "EVD-09",
+      "coverage_type": "Supporting",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-13",
+      "notes": "External AIVSS calculator output confirming firm A2."
+    },
+    {
+      "question_id": "Q-053",
+      "evidence_id": "EVD-10",
+      "coverage_type": "Design",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-12",
+      "notes": "Compliance opinion scoping Non-CVE Analogy."
+    },
+    {
+      "question_id": "Q-059",
+      "evidence_id": "EVD-12",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-14",
+      "notes": "Production non-regression UAT verifying v2.4.2 fix."
+    },
+    {
+      "question_id": "Q-100",
+      "evidence_id": "EVD-11",
+      "coverage_type": "Operating effectiveness",
+      "validation_status": "Valid",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-14",
+      "notes": "Containment CHG-4410 verified separately from fix."
+    }
+  ],
+  "compliance_crosswalk_summary": {
+    "EU_AI_ACT": {
+      "total": 14,
+      "direct_obligation": 6,
+      "implementation_evidence": 4,
+      "supporting_or_partial": 4
+    },
+    "ISO_42001": {
+      "total": 11,
+      "direct_obligation": 4,
+      "implementation_evidence": 6,
+      "supporting_or_partial": 1
+    },
+    "NIST_AI_RMF": {
+      "total": 10,
+      "direct_obligation": 0,
+      "implementation_evidence": 1,
+      "supporting_or_partial": 9
+    },
+    "ISO_27001_2022": {
+      "total": 5,
+      "direct_obligation": 2,
+      "implementation_evidence": 2,
+      "supporting_or_partial": 1
+    },
+    "NIS2_DIRECTIVE": {
+      "total": 4,
+      "direct_obligation": 0,
+      "implementation_evidence": 0,
+      "supporting_or_partial": 4
+    },
+    "ANSSI": {
+      "total": 5,
+      "direct_obligation": 0,
+      "implementation_evidence": 0,
+      "supporting_or_partial": 5
+    }
   },
   "finding_report": {
     "finding_id": "F-FICTIVE-01",
@@ -198,7 +440,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-GRC-2026-0001",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Approval record",
+      "repository_id": "REPO-01",
+      "evidence_nature": "Attested"
     },
     {
       "id": "EVD-02",
@@ -214,7 +459,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-03-15",
       "immutable_ref": "ARC-MLO-2026-0042",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-03",
@@ -230,7 +478,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-ARC-2026-0018",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Architecture record",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Attested"
     },
     {
       "id": "EVD-04",
@@ -246,7 +497,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-SOC-2026-0118",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Log or monitoring record",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-05",
@@ -262,7 +516,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-CRM-2026-0884",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Log or monitoring record",
+      "repository_id": "REPO-04",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-06",
@@ -278,7 +535,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-03-15",
       "immutable_ref": "ARC-SCO-2026-0010",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Risk record",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Attested"
     },
     {
       "id": "EVD-07",
@@ -294,7 +554,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-15",
       "immutable_ref": "ARC-CTI-2026-0077",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Risk record",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-08",
@@ -310,7 +573,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-IAM-2026-0091",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-09",
@@ -326,7 +592,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-15",
       "immutable_ref": "ARC-SCO-2026-0011",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Risk record",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Attested"
     },
     {
       "id": "EVD-10",
@@ -342,7 +611,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-GRC-2026-0024",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Policy or procedure",
+      "repository_id": "REPO-01",
+      "evidence_nature": "Attested"
     },
     {
       "id": "EVD-11",
@@ -358,7 +630,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-31",
       "immutable_ref": "ARC-OPS-2026-4410",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observed"
     },
     {
       "id": "EVD-12",
@@ -374,7 +649,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-QA-2026-2402",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Technical test",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observed"
     }
   ],
   "actions": [

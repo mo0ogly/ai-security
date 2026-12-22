@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LIA Scan — Automated Client Executive Audit Report PDF Generator — V0.6.0 EN
+LIA Scan — Automated Client Executive Audit Report PDF Generator — V0.7.0 EN
 Reads a filled English LIA Scan AIVSS v1.0 workbook (.xlsx) and generates a
 multi-page A4 executive committee PDF report with charts, reserves, actions,
 revision log, and admitted evidence register.
@@ -206,7 +206,7 @@ def build_report_pdf(xlsx_path, out_pdf):
     <div class="pb"></div>
     <h1>5. Admitted Evidence Register ({prog['admitted_evidences']} / {prog['total_evidences']})</h1>
     <table><thead><tr><th style="width:8%">ID</th><th style="width:17%">Issuer</th><th style="width:10%">Collected</th><th style="width:32%">What It Proves</th><th style="width:23%">What It Does Not Prove</th><th style="width:10%">Status</th></tr></thead><tbody>{ev_html}</tbody></table>
-    <div class="callout"><b>Governance Disclaimer:</b> This report summarizes a documented human evaluation in the LIA Scan V0.6.0 workbook based on evidence admitted as of {esc(m.get('date_ref'))}. It is neither an automated vulnerability scan, nor legal advice, nor official OWASP certification.</div>
+    <div class="callout"><b>Governance Disclaimer:</b> This report summarizes a documented human evaluation in the LIA Scan V0.7.0 workbook based on evidence admitted as of {esc(m.get('date_ref'))}. It is neither an automated vulnerability scan, nor legal advice, nor official OWASP certification.</div>
     </body></html>"""
 
     tmp_html, raw_pdf = out_pdf + ".tmp.html", out_pdf + ".raw.pdf"
@@ -227,7 +227,7 @@ def build_report_pdf(xlsx_path, out_pdf):
             pg.insert_text(fitz.Point(40, 26), f"LIA SCAN — OWASP AIVSS v1.0 COMMITTEE REPORT · {m.get('organisation', '')} ({m.get('mission_id', '')})", fontsize=7.3, fontname="segoe" if use_ttf else "helv", fontfile=font_file if use_ttf else None, color=(0.32, 0.40, 0.46))
             pg.draw_line(fitz.Point(40, 32), fitz.Point(w - 40, 32), color=(0.82, 0.86, 0.90), width=0.5)
         pg.draw_line(fitz.Point(40, h - 32), fitz.Point(w - 40, h - 32), color=(0.82, 0.86, 0.90), width=0.5)
-        pg.insert_text(fitz.Point(40, h - 20), f"Classification: {m.get('diffusion', 'Restricted Internal')} — Documented Human Evaluation (LIA Scan V0.6.0 EN)", fontsize=7.2, fontname="segoe" if use_ttf else "helv", fontfile=font_file if use_ttf else None, color=(0.35, 0.42, 0.48))
+        pg.insert_text(fitz.Point(40, h - 20), f"Classification: {m.get('diffusion', 'Restricted Internal')} — Documented Human Evaluation (LIA Scan V0.7.0 EN)", fontsize=7.2, fontname="segoe" if use_ttf else "helv", fontfile=font_file if use_ttf else None, color=(0.35, 0.42, 0.48))
         pg.insert_text(fitz.Point(w - 84, h - 20), f"Page {i + 1} / {total}", fontsize=7.5, fontname="segoe" if use_ttf else "helv", fontfile=font_file if use_ttf else None, color=(0.10, 0.20, 0.30))
     pdf_doc.save(out_pdf, deflate=True); pdf_doc.close()
     for p in (tmp_html, raw_pdf):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LIA Scan — Exporteur JSON normatif OWASP AIVSS v1.0 (§9.1) — V0.6.0
+LIA Scan — Exporteur JSON normatif OWASP AIVSS v1.0 (§9.1) — V0.7.0
 Lit un cahier d'audit Excel (.xlsx) rempli et produit un export JSON structuré
 prêt pour LIA Scan, Jira, DefectDojo ou un outil GRC.
 
@@ -284,12 +284,77 @@ def extract_workbook(xlsx_path):
     bloq_total = sum(1 for r in responses if r["priority"] == "Bloquante")
     bloq_done = sum(1 for r in responses if r["priority"] == "Bloquante" and r["status_computed"] in ("Étayée", "Réserve suivie", "Exclusion motivée"))
 
+
+    # V0.7.0 AISVS-harmonized additions: AI-BOM, Repositories, Evidence Type/Nature/Freshness, Evidence Links & Crosswalk
+    ai_bom = {k: mission.get(k) for k in ("aibom_model", "aibom_retrieval", "aibom_prompts", "aibom_tools", "aibom_permissions")}
+    repositories = []
+    if "Dépôts de preuves" in wb.sheetnames:
+        ws_rp = wb["Dépôts de preuves"]
+        for r_i in range(7, ws_rp.max_row + 1):
+            rid = fmt_val(ws_rp.cell(r_i, 2).value)
+            if not rid: continue
+            repositories.append({
+                "id": rid, "name": fmt_val(ws_rp.cell(r_i, 3).value), "type": fmt_val(ws_rp.cell(r_i, 4).value),
+                "location": fmt_val(ws_rp.cell(r_i, 5).value), "owner": fmt_val(ws_rp.cell(r_i, 6).value),
+                "access_control": fmt_val(ws_rp.cell(r_i, 7).value), "retention": fmt_val(ws_rp.cell(r_i, 8).value),
+                "last_review": fmt_val(ws_rp.cell(r_i, 9).value), "status": fmt_val(ws_rp.cell(r_i, 10).value),
+            })
+
+    ws_ev_v7 = wb["Preuves"]
+    for ev_obj in evidences:
+        for r_i in range(7, ws_ev_v7.max_row + 1):
+            if fmt_val(ws_ev_v7.cell(r_i, 2).value) == ev_obj["id"]:
+                ev_obj["evidence_type"] = fmt_val(ws_ev_v7.cell(r_i, 21).value) if ws_ev_v7.max_column >= 21 else None
+                ev_obj["repository_id"] = fmt_val(ws_ev_v7.cell(r_i, 22).value) if ws_ev_v7.max_column >= 22 else None
+                ev_obj["evidence_nature"] = fmt_val(ws_ev_v7.cell(r_i, 23).value) if ws_ev_v7.max_column >= 23 else None
+                break
+
+    evidence_links = []
+    if "Rattachements" in wb.sheetnames:
+        ws_lk = wb["Rattachements"]
+        for r_i in range(7, ws_lk.max_row + 1):
+            c2 = fmt_val(ws_lk.cell(r_i, 2).value)
+            if not c2: continue
+            if False:
+                evidence_links.append({
+                    "question_id": c2, "evidence_id": fmt_val(ws_lk.cell(r_i, 3).value),
+                    "coverage_type": fmt_val(ws_lk.cell(r_i, 4).value), "validation_status": fmt_val(ws_lk.cell(r_i, 5).value),
+                    "auditor": fmt_val(ws_lk.cell(r_i, 6).value), "validation_date": fmt_val(ws_lk.cell(r_i, 7).value),
+                    "notes": fmt_val(ws_lk.cell(r_i, 10).value),
+                })
+            else:
+                evidence_links.append({
+                    "link_id": c2, "object_type": fmt_val(ws_lk.cell(r_i, 3).value),
+                    "object_id": fmt_val(ws_lk.cell(r_i, 4).value), "evidence_id": fmt_val(ws_lk.cell(r_i, 5).value),
+                    "rationale": fmt_val(ws_lk.cell(r_i, 6).value), "auditor": fmt_val(ws_lk.cell(r_i, 7).value),
+                    "validation_date": fmt_val(ws_lk.cell(r_i, 8).value),
+                    "coverage_type": fmt_val(ws_lk.cell(r_i, 10).value) if ws_lk.max_column >= 10 else None,
+                    "validation_status": fmt_val(ws_lk.cell(r_i, 11).value) if ws_lk.max_column >= 11 else None,
+                })
+
+    crosswalk_frameworks = {}
+    if "Crosswalk GRC" in wb.sheetnames:
+        ws_cw = wb["Crosswalk GRC"]
+        for r_i in range(7, ws_cw.max_row + 1):
+            fw = fmt_val(ws_cw.cell(r_i, 4).value)
+            rel = fmt_val(ws_cw.cell(r_i, 6).value)
+            if fw:
+                d = crosswalk_frameworks.setdefault(fw, {"total": 0, "direct_obligation": 0, "implementation_evidence": 0, "supporting_or_partial": 0})
+                d["total"] += 1
+                if rel == "direct_obligation": d["direct_obligation"] += 1
+                elif rel == "implementation_evidence": d["implementation_evidence"] += 1
+                else: d["supporting_or_partial"] += 1
+
     return {
         "schema": "lia-scan.aivss.v1.0",
-        "exporter_version": "0.6.0",
+        "exporter_version": "0.7.0",
         "exported_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "source_workbook": os.path.basename(xlsx_path),
         "mission": mission,
+        "ai_bom": ai_bom,
+        "repositories": repositories,
+        "evidence_links": evidence_links,
+        "compliance_crosswalk_summary": crosswalk_frameworks,
         "finding_report": rapport,
         "agentic_metrics": metrics,
         "level2_timelines": delais,

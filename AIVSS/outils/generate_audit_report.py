@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LIA Scan — Générateur automatique de Rapport d'Audit Client PDF — V0.6.0
+LIA Scan — Générateur automatique de Rapport d'Audit Client PDF — V0.7.0
 Lit un cahier d'audit LIA Scan AIVSS v1.0 (.xlsx) rempli et génère un rapport
 comité multi-pages A4 avec graphiques, synthèse exécutive, réserves et plan d'actions.
 
@@ -294,7 +294,7 @@ def build_report_pdf(xlsx_path, out_pdf):
     </table>
 
     <div class="callout">
-      <b>Mention de gouvernance :</b> Ce rapport restitue une cotation humaine documentée dans le cahier LIA Scan V0.6.0
+      <b>Mention de gouvernance :</b> Ce rapport restitue une cotation humaine documentée dans le cahier LIA Scan V0.7.0
       sur la base des pièces admises au {esc(m.get('date_ref'))}. Il ne constitue ni un scan automatisé de vulnérabilités,
       ni un avis juridique, ni une certification officielle OWASP.
     </div>
@@ -334,7 +334,7 @@ def build_report_pdf(xlsx_path, out_pdf):
         pg.draw_line(fitz.Point(40, h - 32), fitz.Point(w - 40, h - 32), color=(0.82, 0.86, 0.90), width=0.5)
         pg.insert_text(
             fitz.Point(40, h - 20),
-            f"Diffusion : {m.get('diffusion', 'Interne restreint')} — Cotation humaine documentée (LIA Scan V0.6.0)",
+            f"Diffusion : {m.get('diffusion', 'Interne restreint')} — Cotation humaine documentée (LIA Scan V0.7.0)",
             fontsize=7.2, fontname="segoe" if use_ttf else "helv", fontfile=font_file if use_ttf else None,
             color=(0.35, 0.42, 0.48)
         )

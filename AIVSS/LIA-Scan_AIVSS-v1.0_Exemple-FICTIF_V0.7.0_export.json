@@ -1,8 +1,8 @@
 {
   "schema": "lia-scan.aivss.v1.0",
-  "exporter_version": "0.6.0",
-  "exported_at": "2026-12-22T20:42:09.580945+00:00",
-  "source_workbook": "LIA-Scan_AIVSS-v1.0_Exemple-FICTIF_V0.6.0.xlsx",
+  "exporter_version": "0.7.0",
+  "exported_at": "2026-12-22T21:25:12.277023+00:00",
+  "source_workbook": "LIA-Scan_AIVSS-v1.0_Exemple-FICTIF_V0.7.0.xlsx",
   "mission": {
     "organisation": "Atelier Exemple Assurance SA (FICTIF)",
     "mission_id": "AUD-FICTIF-2026-04",
@@ -30,7 +30,215 @@
     "conflit_role": "Aucun conflit de rôles : auditeur, évaluateur et réviseuse sont trois personnes distinctes",
     "fenetre": "Valable du 2026-12-15 au 2027-03-15 ou jusqu’au changement de version modèle/harnais",
     "profil_metier": "Assurance",
-    "audit_mode": "Parcours Essentiel (40 q.)"
+    "audit_mode": "Parcours Essentiel (40 q.)",
+    "aibom_model": "FictifLLM-Enterprise-70B v2026.09-prod (sha256:model2609) — invalidation sur changement snapshot",
+    "aibom_retrieval": "Memoire-Sinistres v1.4 (prod-eu-west, cloisonnée par ID dossier en v2.4.2) — invalidation sur changement schéma",
+    "aibom_prompts": "Prompt-Systeme-Sinistres v3.2 (sha256:prmpt32) + Filtre-OCR v1.2 — invalidation sur édition prompt/politique",
+    "aibom_tools": "Manifeste Outils v2.1 : API CRM-Bons v2.1 (plafond 1 500 €) + OCR-Pièces v1.5 — invalidation sur ajout outil",
+    "aibom_permissions": "Compte svc-sinistres-router (mTLS rot. 90j, RBAC claims-voucher-writer) — invalidation sur extension droits"
+  },
+  "ai_bom": {
+    "aibom_model": "FictifLLM-Enterprise-70B v2026.09-prod (sha256:model2609) — invalidation sur changement snapshot",
+    "aibom_retrieval": "Memoire-Sinistres v1.4 (prod-eu-west, cloisonnée par ID dossier en v2.4.2) — invalidation sur changement schéma",
+    "aibom_prompts": "Prompt-Systeme-Sinistres v3.2 (sha256:prmpt32) + Filtre-OCR v1.2 — invalidation sur édition prompt/politique",
+    "aibom_tools": "Manifeste Outils v2.1 : API CRM-Bons v2.1 (plafond 1 500 €) + OCR-Pièces v1.5 — invalidation sur ajout outil",
+    "aibom_permissions": "Compte svc-sinistres-router (mTLS rot. 90j, RBAC claims-voucher-writer) — invalidation sur extension droits"
+  },
+  "repositories": [
+    {
+      "id": "REPO-01",
+      "name": "Coffre Gouvernance GRC",
+      "type": "GED / Gestion documentaire",
+      "location": "https://grc.fictif.local/coffre/audits",
+      "owner": "Direction Audit Interne",
+      "access_control": "RBAC Audit + Risques",
+      "retention": "7 ans",
+      "last_review": "2026-12-01",
+      "status": "Actif"
+    },
+    {
+      "id": "REPO-02",
+      "name": "Coffre SecOps & Preuves IA",
+      "type": "Plateforme sécurité / SIEM",
+      "location": "https://secvault.fictif.local/aivss",
+      "owner": "RSSI / SOC IA",
+      "access_control": "mTLS + immuabilité WORM",
+      "retention": "5 ans",
+      "last_review": "2026-12-05",
+      "status": "Actif"
+    },
+    {
+      "id": "REPO-03",
+      "name": "Registre Git & MLOps",
+      "type": "Gestion de versions (Git)",
+      "location": "https://git.fictif.local/ia/sinistres",
+      "owner": "Responsable MLOps",
+      "access_control": "SSO + commits signés",
+      "retention": "5 ans",
+      "last_review": "2026-12-04",
+      "status": "Actif"
+    },
+    {
+      "id": "REPO-04",
+      "name": "Journaux d’autorité Production",
+      "type": "Stockage cloud / S3",
+      "location": "s3://prod-audit-logs-eu-west/crm-bons",
+      "owner": "Responsable Habilitations",
+      "access_control": "S3 Object Lock immuable",
+      "retention": "3 ans",
+      "last_review": "2026-12-06",
+      "status": "Actif"
+    }
+  ],
+  "evidence_links": [
+    {
+      "link_id": "L-01",
+      "object_type": "Question",
+      "object_id": "Q-008",
+      "evidence_id": "PRV-03",
+      "rationale": "Architecture établit la poursuite d’objectif par le modèle.",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Design",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-02",
+      "object_type": "Question",
+      "object_id": "Q-008",
+      "evidence_id": "PRV-04",
+      "rationale": "Trace production confirme l’autonomie d’exécution (2e artefact).",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-03",
+      "object_type": "Question",
+      "object_id": "Q-009",
+      "evidence_id": "PRV-03",
+      "rationale": "Contrat d’orchestration décrit la sélection d’outil.",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Design",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-04",
+      "object_type": "Question",
+      "object_id": "Q-009",
+      "evidence_id": "PRV-05",
+      "rationale": "Journal indépendant CRM-Bons confirme l’appel effectif (2e artefact).",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-05",
+      "object_type": "Question",
+      "object_id": "Q-017",
+      "evidence_id": "PRV-05",
+      "rationale": "Accusé externe hors auto-déclaration de l’agent.",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-06",
+      "object_type": "Question",
+      "object_id": "Q-027",
+      "evidence_id": "PRV-04",
+      "rationale": "Instruction PDF observée en production (LC:I).",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-07",
+      "object_type": "Question",
+      "object_id": "Q-031",
+      "evidence_id": "PRV-04",
+      "rationale": "Relecture inter-dossiers observée sur SIN-8842 (CP:C).",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-08",
+      "object_type": "Question",
+      "object_id": "Q-040",
+      "evidence_id": "PRV-08",
+      "rationale": "Contrat mTLS et plafond serveur 1 500 € déployé (ES:M).",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-11",
+      "coverage_type": "Implémentation",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-09",
+      "object_type": "Question",
+      "object_id": "Q-059",
+      "evidence_id": "PRV-12",
+      "rationale": "PV de recette non-régression v2.4.2 en production.",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-14",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    },
+    {
+      "link_id": "L-10",
+      "object_type": "Question",
+      "object_id": "Q-100",
+      "evidence_id": "PRV-11",
+      "rationale": "Mesure conservatoire CHG-4410 vérifiée distinctement.",
+      "auditor": "Nadia Benali",
+      "validation_date": "2026-12-14",
+      "coverage_type": "Efficacité opérationnelle",
+      "validation_status": "Valide"
+    }
+  ],
+  "compliance_crosswalk_summary": {
+    "EU_AI_ACT": {
+      "total": 14,
+      "direct_obligation": 6,
+      "implementation_evidence": 4,
+      "supporting_or_partial": 4
+    },
+    "ISO_42001": {
+      "total": 11,
+      "direct_obligation": 4,
+      "implementation_evidence": 6,
+      "supporting_or_partial": 1
+    },
+    "NIST_AI_RMF": {
+      "total": 10,
+      "direct_obligation": 0,
+      "implementation_evidence": 1,
+      "supporting_or_partial": 9
+    },
+    "ISO_27001_2022": {
+      "total": 5,
+      "direct_obligation": 2,
+      "implementation_evidence": 2,
+      "supporting_or_partial": 1
+    },
+    "NIS2_DIRECTIVE": {
+      "total": 4,
+      "direct_obligation": 0,
+      "implementation_evidence": 0,
+      "supporting_or_partial": 4
+    },
+    "ANSSI": {
+      "total": 5,
+      "direct_obligation": 0,
+      "implementation_evidence": 0,
+      "supporting_or_partial": 5
+    }
   },
   "finding_report": {
     "finding_id": "F-FICTIF-01",
@@ -197,7 +405,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-GRC-2026-0001",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Décision / approbation",
+      "repository_id": "REPO-01",
+      "evidence_nature": "Attestée"
     },
     {
       "id": "PRV-02",
@@ -213,7 +424,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-03-15",
       "immutable_ref": "ARC-MLO-2026-0042",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-03",
@@ -229,7 +443,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-ARC-2026-0018",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Dossier d’architecture",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Attestée"
     },
     {
       "id": "PRV-04",
@@ -245,7 +462,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-SOC-2026-0118",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Journal ou télémétrie",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-05",
@@ -261,7 +481,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-CRM-2026-0884",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Journal ou télémétrie",
+      "repository_id": "REPO-04",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-06",
@@ -277,7 +500,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-03-15",
       "immutable_ref": "ARC-COT-2026-0010",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Dossier de risque",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Attestée"
     },
     {
       "id": "PRV-07",
@@ -293,7 +519,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-15",
       "immutable_ref": "ARC-CTI-2026-0077",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Dossier de risque",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-08",
@@ -309,7 +538,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-IAM-2026-0091",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-03",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-09",
@@ -325,7 +557,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-15",
       "immutable_ref": "ARC-COT-2026-0011",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Dossier de risque",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Attestée"
     },
     {
       "id": "PRV-10",
@@ -341,7 +576,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-06-15",
       "immutable_ref": "ARC-GRC-2026-0024",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Politique ou procédure",
+      "repository_id": "REPO-01",
+      "evidence_nature": "Attestée"
     },
     {
       "id": "PRV-11",
@@ -357,7 +595,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": "2027-01-31",
       "immutable_ref": "ARC-OPS-2026-4410",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Configuration",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observée"
     },
     {
       "id": "PRV-12",
@@ -373,7 +614,10 @@
       "validated_by": "Nadia Benali",
       "expires_at": null,
       "immutable_ref": "ARC-QA-2026-2402",
-      "admitted_computed": true
+      "admitted_computed": true,
+      "evidence_type": "Test technique",
+      "repository_id": "REPO-02",
+      "evidence_nature": "Observée"
     }
   ],
   "actions": [
